@@ -25,12 +25,30 @@ const db = getDatabase(app);
 const auth = getAuth(app);
 
 const teamsData = [
-    { name: "ELITE FC", players: ["CHERYAPPU", "LINSHAD", "RANJITH", "MAHROOF", "FASMIR", "SHANU", "HAFIS", "MANU KT", "FARSIN"] },
-    { name: "MIYAMI FC", players: ["BICHANU", "LAVESH", "MUNEER", "FAZIL", "RIYAS", "BAPPUTTY", "NOUSHAD", "HISHAM", "ALIKOYA"] },
-    { name: "UNITED FC", players: ["KUTTY MON", "KUTTAN", "SHAMIR", "HANEEFA", "MUNAVVIR", "MUSAWIR", "RABEEH", "KUNJIMON", "SHAHIN"] },
-    { name: "SOCCER BOYS", players: ["SANU", "BAPPU", "SAINU", "KABEER", "MANU T K L", "ANAS PK", "DILSHAD", "HAKKU", "BICHA"] },
-    { name: "TALENT FC", players: ["ABDULLA", "SAFVAN", "RAJESH", "MUNAVIR", "FUHAD", "SHIHAB", "MIRSHAD", "MAHSOOM", "MUNEEB"] },
-    { name: "MALLORCA FC", players: ["SHAJI", "FAYIS", "SAHAD", "JISHNU", "KUTTAN", "MUSTHAFA", "ADIL", "SUBIN", "BAVU"] }
+    {
+        name: "ELITE FC",
+        players: ["Cheriyappu (M)", "Linshad (C)", "Ranjith", "Mahroof", "Fasmir", "Shanu", "Hafis", "Manu Kt", "Farsin"]
+    },
+    {
+        name: "MIYAMI FC",
+        players: ["Bichanu (M)", "Lavesh (C)", "Muneer", "Fazil", "Riyas", "Bapputty", "Noushad", "Hisham", "Alikoya"]
+    },
+    {
+        name: "UNITED FC",
+        players: ["Kuttymon (M)", "Kuttan (C)", "Shamir", "Haneefa", "Munavvir", "Musawir", "Rabeeh", "Kunjimon", "Shahin"]
+    },
+    {
+        name: "SOCCER BOYS",
+        players: ["Bappu (M)", "Sanu (C)", "Sainu", "Kabeer", "Manu T K L", "Anas Pk", "Dilshad", "Hakku", "Bicha"]
+    },
+    {
+        name: "TALENT FC",
+        players: ["Abdulla (M)", "Safvan (C)", "Rajesh", "Munavir", "Fuhad", "Shihab", "Mirshad", "Mahsoom", "Muneeb"]
+    },
+    {
+        name: "MALLORCA FC",
+        players: ["Shaji (M)", "Fayis (C)", "Sahad", "Jishnu", "Kuttan", "Musthafa", "Adil", "Subin", "Bavu"]
+    }
 ];
 
 const fixtures = [

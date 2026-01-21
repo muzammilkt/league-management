@@ -2,13 +2,14 @@ import { useParams } from 'react-router-dom';
 import { useData } from '../lib/DataContext';
 import { Trophy, Goal, Star, Users } from 'lucide-react';
 import { cn } from '../lib/utils';
+import Loading from '../components/Loading';
 
 export default function TeamDetails() {
     const { id } = useParams();
     const { teams, matches, loading } = useData();
     const team = teams[id || ''];
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <Loading />;
     if (!team) return <div className="text-center py-20 font-bold text-2xl">Team not found</div>;
 
     const teamMatches = Object.values(matches || {})

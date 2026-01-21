@@ -1,10 +1,11 @@
 import { useData } from '../lib/DataContext';
 import { Star, Goal } from 'lucide-react';
+import Loading from '../components/Loading';
 
 export default function Stats() {
     const { teams, loading } = useData();
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <Loading />;
 
     // Flatten all players from all teams
     const allPlayers = Object.values(teams).flatMap(team =>

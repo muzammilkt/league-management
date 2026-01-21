@@ -10,6 +10,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     const { currentUser, isAdmin } = useAuth();
     const location = useLocation();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+    const scrollPositions = React.useRef<Record<string, number>>({});
+    const pathnameRef = React.useRef(location.pathname);
+    pathnameRef.current = location.pathname;
+
+    // Restore scroll position when route changes
+    React.useLayoutEffect(() => {
+        const savedPosition = scrollPositions.current[location.pathname] || 0;
+        window.scrollTo(0, savedPosition);
+    }, [location.pathname]);
+
+    // Save scroll position on scroll
+    React.useEffect(() => {
+        const currentPath = location.pathname;
+        const handleScroll = () => {
+            // Ignore scroll events if the path has changed (prevents overwriting with 0 on unmount)
+            if (pathnameRef.current !== currentPath) return;
+            scrollPositions.current[currentPath] = window.scrollY;
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [location.pathname]);
 
     const navigation = [
         { name: 'Home', href: '/', icon: Trophy },
@@ -32,7 +54,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                         <Trophy className="text-white w-5 h-5" />
                     </div>
-                    <span className="font-bold text-lg tracking-tight">League Manager</span>
+                    <span className="font-bold text-lg tracking-tight">Puthur Football League</span>
                 </div>
 
                 <nav className="flex-1 px-3 space-y-1 mt-3">
@@ -70,7 +92,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <header className="md:hidden sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <Trophy className="text-primary w-5 h-5" />
-                    <span className="font-bold text-base">League Manager</span>
+                    <span className="font-bold text-base">Puthur Football League</span>
                 </div>
                 <button
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

@@ -3,6 +3,7 @@ import { useData } from '../lib/DataContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, CheckCircle2, Play, Pause, Goal } from 'lucide-react';
 import { cn } from '../lib/utils';
+import Loading from '../components/Loading';
 
 export default function Fixtures() {
     const { matches, teams, loading } = useData();
@@ -35,7 +36,7 @@ export default function Fixtures() {
         );
     };
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <Loading />;
 
     return (
         <div className="space-y-6">

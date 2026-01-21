@@ -1,11 +1,12 @@
 import { useData } from '../lib/DataContext';
 import { Users, Info, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Loading from '../components/Loading';
 
 export default function Teams() {
     const { teams, loading } = useData();
 
-    if (loading) return <div className="animate-pulse flex items-center justify-center h-64">Loading...</div>;
+    if (loading) return <Loading />;
 
     const teamList = Object.values(teams);
 

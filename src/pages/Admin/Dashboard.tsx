@@ -5,8 +5,13 @@ import { db } from '../../lib/firebase';
 import { push, ref } from 'firebase/database';
 import { Users, Calendar, Play, Plus, X } from 'lucide-react';
 
+import Loading from '../../components/Loading';
+
 export default function AdminDashboard() {
-    const { teams, matches } = useData();
+    const { teams, matches, loading } = useData();
+
+    if (loading) return <Loading />;
+
     const [showMatchModal, setShowMatchModal] = useState(false);
     const [newMatch, setNewMatch] = useState({
         homeTeamId: '',

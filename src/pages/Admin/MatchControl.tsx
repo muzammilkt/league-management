@@ -6,6 +6,7 @@ import { ref, update, push, set, remove } from 'firebase/database';
 import { ChevronLeft, Goal, Star, CheckCircle, Play, Pause, Trash2, Edit2, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { AnimatePresence } from 'framer-motion';
+import Loading from '../../components/Loading';
 
 export default function MatchControl() {
     const { id } = useParams();
@@ -23,7 +24,7 @@ export default function MatchControl() {
         scorerId?: string;
     } | null>(null);
 
-    if (loading) return <div>Loading...</div>;
+    if (loading) return <Loading />;
     if (!match) return <div>Match not found</div>;
 
     const updateScore = async (side: 'home' | 'away', delta: number) => {

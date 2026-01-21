@@ -2,6 +2,7 @@ import { useData } from '../lib/DataContext';
 import { calculatePointsTable } from '../lib/utils';
 import { Trophy, Zap, Calendar, Play, Pause, Goal } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Loading from '../components/Loading';
 
 export default function Home() {
     const { teams, matches, loading } = useData();
@@ -33,7 +34,7 @@ export default function Home() {
         );
     };
 
-    if (loading) return <div className="animate-pulse flex items-center justify-center h-64">Loading...</div>;
+    if (loading) return <Loading />;
 
     return (
         <div className="space-y-8 animate-in fade-in duration-500">

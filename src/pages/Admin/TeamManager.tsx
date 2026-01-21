@@ -4,9 +4,13 @@ import { db, storage } from '../../lib/firebase';
 import { ref, set, push, remove } from 'firebase/database';
 import { ref as sRef, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Plus, Trash2, Upload, UserPlus } from 'lucide-react';
+import Loading from '../../components/Loading';
 
 export default function TeamManager() {
-    const { teams } = useData();
+    const { teams, loading } = useData();
+
+    if (loading) return <Loading />;
+
     const [newTeamName, setNewTeamName] = useState('');
     const [uploading, setUploading] = useState(false);
     const [adding, setAdding] = useState(false);

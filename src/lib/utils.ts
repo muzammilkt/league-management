@@ -20,11 +20,11 @@ export function calculatePointsTable(teams: Record<string, any>, matches: Record
         }
     }));
 
-    const finishedLeagueMatches = Object.values(matches).filter(
-        (m: any) => m.type === 'league' && m.status === 'finished'
+    const processedLeagueMatches = Object.values(matches).filter(
+        (m: any) => m.type === 'league' && ['finished', 'live', 'half-time'].includes(m.status)
     );
 
-    finishedLeagueMatches.forEach((match: any) => {
+    processedLeagueMatches.forEach((match: any) => {
         const homeTeam = table.find(t => t.id === match.homeTeamId);
         const awayTeam = table.find(t => t.id === match.awayTeamId);
 
@@ -63,7 +63,7 @@ export function calculatePointsTable(teams: Record<string, any>, matches: Record
         if (a.stats.ga !== b.stats.ga) return a.stats.ga - b.stats.ga;
 
         // Head-to-head
-        const h2hMatches = finishedLeagueMatches.filter((m: any) =>
+        const h2hMatches = processedLeagueMatches.filter((m: any) =>
             (m.homeTeamId === a.id && m.awayTeamId === b.id) ||
             (m.homeTeamId === b.id && m.awayTeamId === a.id)
         );

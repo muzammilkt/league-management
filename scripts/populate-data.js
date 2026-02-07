@@ -27,27 +27,33 @@ const auth = getAuth(app);
 const teamsData = [
     {
         name: "ELITE FC",
-        players: ["Cheriyappu (M)", "Linshad (C)", "Ranjith", "Mahroof", "Fasmir", "Shanu", "Hafis", "Manu Kt", "Farsin"]
+        shortName: "ELITE",
+        players: ["Cheriyappu (M)", "Linshad (C)", "Ranjith (K)", "Mahroof", "Fasmir", "Shanu", "Hafis", "Manu Kt", "Farsin"]
     },
     {
         name: "MIYAMI FC",
-        players: ["Bichanu (M)", "Lavesh (C)", "Muneer", "Fazil", "Riyas", "Bapputty", "Noushad", "Hisham", "Alikoya"]
+        shortName: "MIYAMI",
+        players: ["Bichanu (M)", "Lavesh (C)", "Muneer (K)", "Fazil", "Riyas", "Bapputty", "Noushad", "Hisham", "Alikoya"]
     },
     {
         name: "UNITED FC",
-        players: ["Kuttymon (M)", "Kuttan (C)", "Shamir", "Haneefa", "Munavvir", "Musawir", "Rabeeh", "Kunjimon", "Shahin"]
+        shortName: "UNITED",
+        players: ["Kuttymon (M)", "Kuttan (C)", "Shamir (K)", "Haneefa", "Munavir kuttymon", "Musawir", "Rabeeh", "Kunjimon", "Shahin", "Rafi"]
     },
     {
         name: "SOCCER BOYS",
-        players: ["Bappu (M)", "Sanu (C)", "Sainu", "Kabeer", "Manu T K L", "Anas Pk", "Dilshad", "Hakku", "Bicha"]
+        shortName: "SOCCER B",
+        players: ["Bappu (M)", "Sanu (C)", "Sainu (K)", "Kabeer", "Manu T K L", "Anas Pk", "Dilshad", "Hakku", "Bicha"]
     },
     {
         name: "TALENT FC",
-        players: ["Abdulla (M)", "Safvan (C)", "Rajesh", "Munavir", "Fuhad", "Shihab", "Mirshad", "Mahsoom", "Muneeb"]
+        shortName: "TALENT",
+        players: ["Abdulla (M)(K)", "Safvan (C)", "Rajesh", "Munavir vkd", "Fuhad", "Shihab", "Mirshad", "Mahsoom", "Muneeb", "Kunja"]
     },
     {
         name: "MALLORCA FC",
-        players: ["Shaji (M)", "Fayis (C)", "Sahad", "Jishnu", "Kuttan", "Musthafa", "Adil", "Subin", "Bavu"]
+        shortName: "MALLORCA",
+        players: ["Shaji (M)", "Fayis (C)", "Sahad (K)", "Jishnu", "Kuttan", "Musthafa", "Adil", "Subin", "Bavu"]
     }
 ];
 
@@ -114,6 +120,7 @@ async function populate() {
             await set(newTeamRef, {
                 id: teamId,
                 name: teamInfo.name,
+                shortName: teamInfo.shortName,
                 players: players,
                 stats: { played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, gd: 0, points: 0 }
             });

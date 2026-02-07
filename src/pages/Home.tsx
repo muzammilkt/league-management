@@ -4,11 +4,21 @@ import { Trophy, Zap, Calendar, Play, Pause, Goal } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Loading from '../components/Loading';
 
+const getInitials = (name: string) => {
+    return name
+        .split(' ')
+        .map(word => word.toUpperCase() === 'FC' ? 'FC' : word[0])
+        .join('')
+        .slice(0, 3)
+        .toUpperCase();
+};
+
 export default function Home() {
     const { teams, matches, loading } = useData();
     const table = calculatePointsTable(teams, matches);
 
-    const liveMatches = Object.values(matches).filter(m => m.status === 'live').sort((a, b) => a.startTime - b.startTime);
+    const liveMatches = Object.values(matches).filter(m => m.status === 'live' || m.status === 'half-time').sort((a, b) => a.startTime - b.startTime);
+    const activeMatchTeamIds = new Set(liveMatches.flatMap(m => [m.homeTeamId, m.awayTeamId]));
 
     const renderScorers = (teamId: string, events?: Record<string, any> | any[]) => {
         if (!events) return null;
@@ -110,42 +120,61 @@ export default function Home() {
                         League Standings
                     </h2>
                 </div>
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left">
+                <div className="overflow-hidden">
+                    <table className="w-full text-left border-collapse table-fixed">
                         <thead className="bg-slate-800/50 text-slate-400 text-[10px] font-bold uppercase tracking-wider">
                             <tr>
-                                <th className="px-4 py-3">#</th>
-                                <th className="px-4 py-3">Team</th>
-                                <th className="px-4 py-3 text-center">P</th>
-                                <th className="px-4 py-3 text-center">W</th>
-                                <th className="px-4 py-3 text-center">D</th>
-                                <th className="px-4 py-3 text-center">L</th>
-                                <th className="px-4 py-3 text-center">GD</th>
-                                <th className="px-4 py-3 text-center text-white">PTS</th>
+                                <th className="py-3 pl-2 w-6 text-center rounded-tl-lg">#</th>
+                                <th className="py-3 px-1 text-left">Team</th>
+                                <th className="py-3 px-0.5 w-6 text-center">P</th>
+                                <th className="py-3 px-0.5 w-6 text-center">W</th>
+                                <th className="py-3 px-0.5 w-6 text-center">D</th>
+                                <th className="py-3 px-0.5 w-6 text-center">L</th>
+                                <th className="py-3 px-0.5 w-7 text-center">GD</th>
+                                <th className="py-3 pr-2 w-8 text-center text-white rounded-tr-lg">PTS</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-800">
                             {table.map((team, index) => (
-                                <tr key={team.id} className="hover:bg-slate-800/30 transition-colors">
-                                    <td className="px-4 py-3 text-xs font-medium text-slate-500">{index + 1}</td>
-                                    <td className="px-4 py-3">
-                                        <Link to={`/teams/${team.id}`} className="flex items-center gap-2">
-                                            {team.logoUrl ? (
-                                                <img src={team.logoUrl} className="w-6 h-6 rounded-full object-cover" alt="" />
-                                            ) : (
-                                                <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[8px]">
-                                                    {team.name.charAt(0)}
+                                <tr key={team.id} className={`hover:bg-slate-800/30 transition-colors ${index < 4 ? 'bg-emerald-500/10' : ''}`}>
+                                    <td className={`py-3 pl-2 text-center font-medium ${index < 4 ? 'text-emerald-400 font-bold' : 'text-slate-500'}`}>{index + 1}</td>
+                                    <td className="py-3 px-1">
+                                        <Link to={`/teams/${team.id}`} className="flex items-center gap-1.5 sm:gap-3 w-full">
+                                            <div className={`relative shrink-0 ${activeMatchTeamIds.has(team.id) ? 'ring-2 ring-primary ring-offset-2 ring-offset-slate-900 rounded-full animate-pulse' : ''}`}>
+                                                {team.logoUrl ? (
+                                                    <img src={team.logoUrl} className="w-5 h-5 sm:w-8 sm:h-8 rounded-full object-cover block" alt="" />
+                                                ) : (
+                                                    <div className="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-slate-700 flex items-center justify-center text-[7px] sm:text-[10px] font-bold">
+                                                        {getInitials(team.name)}
+                                                    </div>
+                                                )}
+                                                {activeMatchTeamIds.has(team.id) && (
+                                                    <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-primary border-2 border-slate-900 rounded-full flex items-center justify-center">
+                                                        <span className="w-0.5 h-0.5 bg-white rounded-full animate-ping" />
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            <div className="min-w-0 flex-1 flex flex-col justify-center">
+                                                <div className="flex items-center gap-1">
+                                                    <span className="font-bold text-[10px] sm:text-sm truncate leading-none">
+                                                        {team.name}
+                                                    </span>
+                                                    {activeMatchTeamIds.has(team.id) && (
+                                                        <span className="hidden xs:inline-flex shrink-0 items-center gap-1 bg-primary/15 text-primary px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider">
+                                                            LIVE
+                                                        </span>
+                                                    )}
                                                 </div>
-                                            )}
-                                            <span className="font-bold text-xs truncate max-w-[80px]">{team.name}</span>
+                                            </div>
                                         </Link>
                                     </td>
-                                    <td className="px-4 py-3 text-center text-xs">{team.stats.played}</td>
-                                    <td className="px-4 py-3 text-center text-xs">{team.stats.won}</td>
-                                    <td className="px-4 py-3 text-center text-xs">{team.stats.drawn}</td>
-                                    <td className="px-4 py-3 text-center text-xs">{team.stats.lost}</td>
-                                    <td className="px-4 py-3 text-center text-xs">{team.stats.gd}</td>
-                                    <td className="px-4 py-3 text-center text-base font-black text-primary">{team.stats.points}</td>
+                                    <td className="py-3 px-0.5 text-center text-xs font-medium text-slate-300">{team.stats.played}</td>
+                                    <td className="py-3 px-0.5 text-center text-xs text-slate-400">{team.stats.won}</td>
+                                    <td className="py-3 px-0.5 text-center text-xs text-slate-400">{team.stats.drawn}</td>
+                                    <td className="py-3 px-0.5 text-center text-xs text-slate-400">{team.stats.lost}</td>
+                                    <td className="py-3 px-0.5 text-center text-xs font-medium text-slate-300">{team.stats.gd}</td>
+                                    <td className="py-3 pr-2 text-center text-sm font-black text-primary">{team.stats.points}</td>
                                 </tr>
                             ))}
                         </tbody>
